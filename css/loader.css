@@ -1,0 +1,59 @@
+/* 加载器容器/遮罩 */
+.loader-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(139, 0, 0, 0.1); /* 轻微的红色背景，融入主题 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.3s ease;
+    border-radius: inherit; /* 继承父元素圆角 */
+}
+
+/* 核心旋转动画组件 */
+.loader-spinner {
+    display: inline-block;
+    border-radius: 50%;
+    border-style: solid;
+    border-color: transparent;
+    animation: loader-spin linear infinite;
+}
+
+/* 错误状态图标 */
+.loader-error {
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.loader-error svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+}
+
+/* 动画定义 */
+@keyframes loader-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 淡入淡出类 */
+.loader-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 确保父元素定位上下文 */
+.has-loader {
+    position: relative !important;
+    min-height: 60px; /* 确保最小高度以显示加载器 */
+}

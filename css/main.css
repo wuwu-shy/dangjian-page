@@ -1,0 +1,299 @@
+:root {
+    --primary-red-start: #8B0000;
+    --primary-red-end: #FF4500;
+    --accent-gold: #FFD700;
+    --text-white: #FFFFFF;
+    --font-heading: "Microsoft YaHei", "Heiti SC", sans-serif;
+    --font-body: "Arial", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-body);
+    overflow: hidden; /* 防止滚动，全屏展示 */
+    color: var(--text-white);
+}
+
+/* 背景层 */
+.background-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, var(--primary-red-start), var(--primary-red-end));
+    background-size: 200% 200%;
+    /* 动画在 animations.css 中定义 */
+}
+
+/* 纹理叠加层 */
+.texture-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../assets/images/texture.svg');
+    background-repeat: repeat;
+    background-size: 64px 64px;
+    opacity: 0.08; /* 8% 不透明度 */
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 1; /* 在背景canvas之上 */
+}
+
+#background-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* 在纹理之下 */
+}
+
+.gradient-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+    pointer-events: none;
+}
+
+/* 内容容器 */
+.content-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem 4rem;
+    z-index: 1;
+}
+
+/* 顶部 Header */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.site-logo {
+    height: 60px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.site-logo:hover {
+    transform: scale(1.02);
+}
+
+.header-org-name {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    display: none; /* 仅在特定布局显示，或默认隐藏，根据设计图它在右下角或Footer */
+}
+
+/* 主内容区 */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+}
+
+.headline-container {
+    max-width: 1200px;
+}
+
+.main-headline {
+    /* 重置文字相关样式 */
+    font-size: 0;
+    line-height: 0;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* 动效：与副标题保持一致 */
+/* .headline-image 样式已经在上面定义过，这里是重复定义，应该删除 */
+/* 如果要保留在文件末尾，应该把前面的定义删除 */
+
+/* 这里是清理操作，移除之前在文件中间定义的 .headline-image */
+
+.subheadline-container {
+    max-width: 900px;
+}
+
+.sub-headline {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* 按钮 */
+.cta-container {
+    margin-top: 2rem;
+}
+
+@keyframes breathe-border {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 185, 74, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 4px rgba(255, 185, 74, 0.2);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 185, 74, 0.4);
+    }
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 3rem;
+    background-color: rgba(180, 5, 2, 0.5); /* #b40502 50%透明 */
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    border: 2px solid #ffb94a; /* 边框色 */
+    transition: transform 0.3s, background-color 0.3s;
+    animation: breathe-border 3s infinite ease-in-out;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    background-color: rgba(180, 5, 2, 0.8);
+}
+
+.arrow {
+    margin-left: 0.5rem;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+.cta-button:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* 底部 Footer */
+.site-footer {
+    text-align: center;
+    padding-bottom: 2rem;
+    font-size: 1.1rem; /* 字号放大 */
+    opacity: 0.9;
+    transform: translateY(-20px); /* 向上移动 */
+    color: white;
+}
+
+/* 动效开关按钮 - iOS 风格 */
+.animation-switch-container {
+    position: fixed;
+    top: 2rem;
+    right: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* 间距 8px */
+    z-index: 100;
+}
+
+.ios-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px; /* 经典 iOS 尺寸 */
+    height: 24px;
+}
+
+.ios-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.3); /* 关闭状态背景 */
+    transition: .4s;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 1px;
+    bottom: 1px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider {
+    background-color: #f8b755; /* 开启状态：指定黄色 */
+    border-color: #f8b755;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #f8b755;
+}
+
+/* 动效：与副标题保持一致 */
+/* .headline-image */
+.headline-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    /* 移除所有可能继承的交互效果 */
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    
+    opacity: 0;
+    animation: fadeInUpLarge 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: 0.5s;
+    
+    /* 放大 10% */
+    transform: scale(1.1);
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+.switch-label {
+    color: rgba(255,255,255,0.9);
+    font-size: 14px; /* 12-14px */
+    line-height: 24px; /* 垂直居中 */
+    font-weight: normal;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}

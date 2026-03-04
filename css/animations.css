@@ -1,0 +1,52 @@
+/* 背景渐变流动动画 */
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body.animations-enabled .background-layer {
+    animation: gradientFlow 15s ease infinite;
+}
+
+/* 元素进入动画 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* 专用的大图进入动画 */
+@keyframes fadeInUpLarge {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0) scale(1.1);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1.1);
+    }
+}
+
+.fade-in-up {
+    opacity: 0;
+    animation-name: fadeInUp;
+    animation-duration: 1s;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 暂停状态 */
+body:not(.animations-enabled) .background-layer {
+    animation: none;
+}
+
+body:not(.animations-enabled) .fade-in-up {
+    animation: none;
+    opacity: 1;
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+    <!-- 五角星 -->
+    <path d="M16 24L18.47 29.53L24.51 30.35L20.14 34.61L21.17 40.63L15.77 37.79L10.37 40.63L11.4 34.61L7.03 30.35L13.07 29.53L16 24Z" fill="#FFFFFF" fill-opacity="0.2"/>
+    <path d="M48 40L49.24 42.76L52.26 43.18L50.07 45.3L50.59 48.31L47.88 46.89L45.18 48.31L45.7 45.3L43.51 43.18L46.53 42.76L48 40Z" fill="#FFFFFF" fill-opacity="0.15"/>
+    <!-- 抽象线条/飘带 -->
+    <path d="M0 56C10 52 20 60 32 58C44 56 54 48 64 52" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2" fill="none"/>
+    <path d="M0 16C10 12 20 20 32 18C44 16 54 8 64 12" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" fill="none"/>
+</svg>
